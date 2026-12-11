@@ -578,47 +578,47 @@ class AppLocalizationsTr extends AppLocalizations {
       'Cihazınızla otomatik olarak eşleşir. Belirli bir görünümü zorlamak için Apple veya Material seçeneğini belirleyin.';
 
   @override
-  String get appIcon => 'App Icon';
+  String get appIcon => 'Uygulama Simgesi';
 
   @override
   String get appIconClassic => 'Klasik';
 
   @override
-  String get appIconDeepSea => 'Deep Sea';
+  String get appIconDeepSea => 'Derin Deniz';
 
   @override
-  String get appIconPearl => 'Pearl';
+  String get appIconPearl => 'İnci';
 
   @override
   String get appIconAurora => 'Aurora';
 
   @override
-  String get appIconDusk => 'Dusk';
+  String get appIconDusk => 'Alacakaranlık';
 
   @override
-  String get appIconEmber => 'Ember';
+  String get appIconEmber => 'Kor';
 
   @override
-  String get appIconLagoon => 'Lagoon';
+  String get appIconLagoon => 'Lagün';
 
   @override
-  String get appIconGilded => 'Gilded';
+  String get appIconGilded => 'Yaldızlı';
 
   @override
   String get appIconNeon => 'Neon';
 
   @override
-  String get appIconGraphite => 'Graphite';
+  String get appIconGraphite => 'Grafit';
 
   @override
-  String get appIconBlossom => 'Blossom';
+  String get appIconBlossom => 'Çiçek';
 
   @override
-  String get appIconStarlight => 'Starlight';
+  String get appIconStarlight => 'Yıldız Işığı';
 
   @override
   String get appIconAndroidCloses =>
-      'Moonfin will close to change its icon. Open it again from the new icon.';
+      'Simgeyi değiştirmek için Moonfin kapanacak. Uygulamayı yeni simgesinden yeniden açın.';
 
   @override
   String get interfaceStyleAutomatic => 'Otomatik';
@@ -2715,6 +2715,266 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get now => 'Şimdi';
+
+  @override
+  String get sportsReplays => 'Replays';
+
+  @override
+  String get sportsWatchReplay => 'Watch Replay';
+
+  @override
+  String get sportsReplayDvrEdition => 'DVR Recording';
+
+  @override
+  String get sportsReplayLibraryEdition => 'Library Replay';
+
+  @override
+  String get sportsReplayFullGame => 'Full Game';
+
+  @override
+  String get sportsReplayCondensed => 'Condensed';
+
+  @override
+  String get sportsReplayHighlights => 'Highlights';
+
+  @override
+  String get sportsReplayUnavailable => 'This replay is no longer available.';
+
+  @override
+  String get sportsFindTeam => 'Find a Team';
+
+  @override
+  String get sportsScheduleUnavailable => 'Couldn’t load the sports schedule';
+
+  @override
+  String get sportsScheduleChanges => 'Schedule Changes';
+
+  @override
+  String get sportsRecordGame => 'Record Game';
+
+  @override
+  String get sportsGameTimeUnconfirmed =>
+      'Couldn’t confirm the channel or time. Check the TV guide.';
+
+  @override
+  String get sportsRecordingUnavailable =>
+      'Couldn’t set the recording. Try again or open the TV guide.';
+
+  @override
+  String get sportsRecordingPending =>
+      'The server is checking your recording request. Check the Live TV schedule for updates.';
+
+  @override
+  String sportsRecordingSet(String game, String airing) {
+    return 'Recording set for $game · $airing';
+  }
+
+  @override
+  String sportsAlreadyRecording(String airing) {
+    return 'This game is already set to record · $airing';
+  }
+
+  @override
+  String get sportsGuide => 'Sports Guide';
+
+  @override
+  String get sportsNoGuideListings =>
+      'No sports listings in the next few hours';
+
+  @override
+  String get sportsFollowing => 'Following';
+
+  @override
+  String get sportsFollowedFixtures => 'Followed Fixtures';
+
+  @override
+  String get sportsShowOnHome => 'Show on Home';
+
+  @override
+  String get sportsFollowTeams => 'Follow Teams';
+
+  @override
+  String get sportsFollowLeague => 'Follow League';
+
+  @override
+  String get sportsStandings => 'Standings';
+
+  @override
+  String get sportsShowScores => 'Show Scores';
+
+  @override
+  String get sportsLiveNow => 'Live Now';
+
+  @override
+  String get sportsUpcoming => 'Upcoming Games';
+
+  @override
+  String get sportsRecordingPasses => 'Recording Passes';
+
+  @override
+  String get sportsRecordSeason => 'Record Season';
+
+  @override
+  String get sportsRecordTeam => 'Record Team';
+
+  @override
+  String get sportsSeasonPass => 'Season Pass';
+
+  @override
+  String get sportsTeamPass => 'Team Pass';
+
+  @override
+  String get sportsPassWhileClosed =>
+      'Your server schedules games on your DVR, even when Moonfin is closed.';
+
+  @override
+  String get sportsPassSeasonYear => 'Season Year';
+
+  @override
+  String get sportsPassIncludePreseason => 'Include preseason';
+
+  @override
+  String get sportsPassPreview => 'Preview Games';
+
+  @override
+  String get sportsPassRefresh => 'Refresh Passes';
+
+  @override
+  String get sportsPassSaving =>
+      'Your pass is saved. Check back here for scheduled games.';
+
+  @override
+  String get sportsPassNoGames =>
+      'No upcoming games in this window. Your pass can still watch for new games.';
+
+  @override
+  String get sportsCreatePass => 'Create Pass';
+
+  @override
+  String get sportsPassUpcomingWindow => 'Upcoming Games in the Next 8 Days';
+
+  @override
+  String get sportsPassPaused => 'Paused';
+
+  @override
+  String get sportsPassReady => 'Ready to schedule';
+
+  @override
+  String get sportsPassWaitingGuide => 'Waiting for a TV guide listing';
+
+  @override
+  String get sportsPassReview => 'Needs review';
+
+  @override
+  String get sportsPassPending => 'Waiting for DVR confirmation';
+
+  @override
+  String get sportsPassScheduled => 'Scheduled';
+
+  @override
+  String get sportsPassRecording => 'Recording';
+
+  @override
+  String get sportsPassCompleted => 'DVR finished';
+
+  @override
+  String get sportsPassSkipped => 'Skipped';
+
+  @override
+  String get sportsPassSkip => 'Skip This Game';
+
+  @override
+  String get sportsPassUndoSkip => 'Restore This Game';
+
+  @override
+  String get sportsPassExistingReservations =>
+      'Pausing a pass keeps recordings already scheduled. Manage those in Live TV Schedule.';
+
+  @override
+  String get sportsToday => 'Today';
+
+  @override
+  String get sportsYesterday => 'Yesterday';
+
+  @override
+  String get sportsMyTeams => 'My Teams';
+
+  @override
+  String get sportsOnYourChannels => 'On Your Channels';
+
+  @override
+  String get sportsSeasonAverages => 'Season Averages';
+
+  @override
+  String get sportsFollow => 'Follow';
+
+  @override
+  String sportsFollowTeam(String team) {
+    return 'Follow $team';
+  }
+
+  @override
+  String sportsUnfollowTeam(String team) {
+    return 'Unfollow $team';
+  }
+
+  @override
+  String get sportsResults => 'Results';
+
+  @override
+  String get sportsWatchLive => 'Watch Live';
+
+  @override
+  String get sportsChooseChannel => 'Choose Channel';
+
+  @override
+  String get sportsNoVerifiedBroadcast =>
+      'This game isn’t on your TV guide yet';
+
+  @override
+  String get sportsFormulaOne => 'Formula 1';
+
+  @override
+  String get sportsF1Drivers => 'Driver Standings';
+
+  @override
+  String get sportsF1Constructors => 'Constructor Standings';
+
+  @override
+  String get sportsPracticeOne => 'Practice 1';
+
+  @override
+  String get sportsPracticeTwo => 'Practice 2';
+
+  @override
+  String get sportsPracticeThree => 'Practice 3';
+
+  @override
+  String get sportsSprintQualifying => 'Sprint Qualifying';
+
+  @override
+  String get sportsSprint => 'Sprint';
+
+  @override
+  String get sportsQualifying => 'Qualifying';
+
+  @override
+  String get sportsRace => 'Race';
+
+  @override
+  String get sportsTimeTbd => 'Time TBD';
+
+  @override
+  String get sportsStats => 'Stats';
+
+  @override
+  String get sportsLineups => 'Starting Lineups';
+
+  @override
+  String get sportsTimeline => 'Play Timeline';
+
+  @override
+  String get sportsMorePlays => 'More Plays';
 
   @override
   String get sports => 'Spor';
@@ -5377,7 +5637,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get mediaBarNewSeason => 'Yeni Sezon';
 
   @override
-  String get mediaBarNewEpisode => 'New Episode';
+  String get mediaBarNewEpisode => 'Yeni Bölüm';
 
   @override
   String get mediaBarNewEpisodes => 'Yeni Bölümler';
@@ -6124,11 +6384,11 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get notificationsSettingsSubtitle =>
-      'Alerts from your server, quiet hours, and history';
+      'Sunucunuzdan gelen bildirimler, sessiz saatler ve geçmiş';
 
   @override
   String get notificationsSeerrLink =>
-      'Choose which request, issue, and library alerts you get';
+      'Hangi istek, sorun ve kütüphane bildirimlerini alacağınızı seçin';
 
   @override
   String get notificationsLibrarySection => 'Kütüphane';
@@ -6138,39 +6398,39 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get notificationsNewEpisodesDescription =>
-      'Movies always notify. Shows you watch are ones you favorited or have started.';
+      'Filmler için her zaman bildirim gelir. İzlediğiniz diziler, favorilere eklediğiniz veya izlemeye başladığınız dizilerdir.';
 
   @override
-  String get notificationsNewEpisodesAll => 'All shows';
+  String get notificationsNewEpisodesAll => 'Tüm diziler';
 
   @override
-  String get notificationsNewEpisodesWatching => 'Only shows I watch';
+  String get notificationsNewEpisodesWatching => 'Yalnızca izlediğim diziler';
 
   @override
   String get notificationsRecordings => 'Kayıtlar';
 
   @override
   String get notificationsRecordingsSubtitle =>
-      'When a recording you scheduled finishes or fails';
+      'Planladığınız bir kayıt tamamlandığında veya başarısız olduğunda';
 
   @override
   String get notificationsOtherSection => 'Diğer';
 
   @override
-  String get quietHours => 'Quiet Hours';
+  String get quietHours => 'Sessiz Saatler';
 
   @override
   String get quietHoursSubtitle =>
-      'Hold phone notifications and send one summary when they end';
+      'Telefon bildirimlerini beklet ve sessiz saatler bitince tek bir özet gönder';
 
   @override
   String get quietHoursStart => 'Başladı';
 
   @override
-  String get quietHoursEnd => 'Ends';
+  String get quietHoursEnd => 'Bitiş';
 
   @override
-  String get notificationHistory => 'Notification History';
+  String get notificationHistory => 'Bildirim Geçmişi';
 
   @override
   String notificationHistoryUnread(num count) {
@@ -6182,15 +6442,15 @@ class AppLocalizationsTr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString unread',
-      one: '1 unread',
-      zero: 'Nothing unread',
+      other: '$countString okunmamış',
+      one: '1 okunmamış',
+      zero: 'Okunmamış yok',
     );
     return '$_temp0';
   }
 
   @override
-  String get notificationHistoryEmpty => 'No notifications yet';
+  String get notificationHistoryEmpty => 'Henüz bildirim yok';
 
   @override
   String testNotificationSent(num count) {
@@ -6202,10 +6462,10 @@ class AppLocalizationsTr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString devices',
-      one: '1 device',
+      other: '$countString cihaza',
+      one: '1 cihaza',
     );
-    return 'Sent to $_temp0.';
+    return '$_temp0 gönderildi.';
   }
 
   @override
@@ -6218,8 +6478,8 @@ class AppLocalizationsTr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString devices are no longer registered and were removed.',
-      one: '1 device is no longer registered and was removed.',
+      other: '$countString cihaz artık kayıtlı değil ve kaldırıldı.',
+      one: '1 cihaz artık kayıtlı değil ve kaldırıldı.',
     );
     return '$_temp0';
   }
@@ -6234,39 +6494,39 @@ class AppLocalizationsTr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString devices couldn\'t be reached.',
-      one: '1 device couldn\'t be reached.',
+      other: '$countString cihaza ulaşılamadı.',
+      one: '1 cihaza ulaşılamadı.',
     );
     return '$_temp0';
   }
 
   @override
   String get testNotificationNoDevices =>
-      'In-app notification sent. No devices are registered for push.';
+      'Uygulama içi bildirim gönderildi. Anlık bildirim için kayıtlı cihaz yok.';
 
   @override
   String get notificationChannelGeneral => 'Genel';
 
   @override
-  String get notificationChannelRequests => 'New requests';
+  String get notificationChannelRequests => 'Yeni istekler';
 
   @override
-  String get notificationChannelRequestUpdates => 'Request updates';
+  String get notificationChannelRequestUpdates => 'İstek güncellemeleri';
 
   @override
   String get notificationChannelIssues => 'Sorunlar';
 
   @override
-  String get notificationChannelNewMedia => 'New media';
+  String get notificationChannelNewMedia => 'Yeni medya';
 
   @override
-  String get notificationChannelReminders => 'Reminders';
+  String get notificationChannelReminders => 'Hatırlatıcılar';
 
   @override
-  String get notificationChannelMessages => 'Server messages';
+  String get notificationChannelMessages => 'Sunucu mesajları';
 
   @override
-  String get notificationChannelWatchParty => 'Watch parties';
+  String get notificationChannelWatchParty => 'Birlikte izleme';
 
   @override
   String get notificationChannelRecordings => 'Kayıtlar';
@@ -6829,38 +7089,38 @@ class AppLocalizationsTr extends AppLocalizations {
   String get issueReported => 'Sorun bildirildi';
 
   @override
-  String get issueStatusDismissed => 'Dismissed';
+  String get issueStatusDismissed => 'Yoksayıldı';
 
   @override
   String issueReportCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count reports',
-      one: '1 report',
+      other: '$count bildirim',
+      one: '1 bildirim',
     );
     return '$_temp0';
   }
 
   @override
   String reportedByNameAndOthers(String name, int count) {
-    return 'Reported by $name and $count more';
+    return '$name ve $count kişi daha bildirdi';
   }
 
   @override
   String get issueCommentSharedWithTracker =>
-      'Comments also go to the issue tracker your server\'s admins use.';
+      'Yorumlar, sunucu yöneticilerinin kullandığı sorun takip sistemine de gönderilir.';
 
   @override
-  String get withdrawIssueAction => 'Withdraw issue';
+  String get withdrawIssueAction => 'Sorunu geri çek';
 
   @override
   String get withdrawIssueConfirm =>
-      'Withdraw this issue? Your report and comments will be deleted.';
+      'Bu sorun geri çekilsin mi? Bildiriminiz ve yorumlarınız silinecek.';
 
   @override
   String get deleteSiloIssueConfirm =>
-      'Delete this issue? Its reports and timeline will be deleted. Any copy in the issue tracker stays.';
+      'Bu sorun silinsin mi? Bildirimleri ve zaman çizelgesi silinecek. Sorun takip sistemindeki kopya silinmez.';
 
   @override
   String get issueReportDisabled =>
@@ -6881,7 +7141,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get issueReportFailed => 'Bu sorun bildirilemedi. Tekrar deneyin.';
 
   @override
-  String get issueActionFailed => 'Couldn\'t update this issue. Try again.';
+  String get issueActionFailed => 'Bu sorun güncellenemedi. Tekrar deneyin.';
 
   @override
   String get whatsWrong => 'Sorun ne?';
@@ -11979,114 +12239,116 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get kidsModeNoPin =>
-      'There\'s no Kids Mode PIN on this device, so Kids Mode stays on. Clearing the app\'s data turns it off.';
+      'Bu cihazda kayıtlı bir Çocuk Modu PIN’i yok, bu yüzden Çocuk Modu açık kalır. Uygulama verilerini temizlemek Çocuk Modunu kapatır.';
 
   @override
-  String get kidsShowsTitle => 'My Shows';
+  String get kidsShowsTitle => 'Dizilerim';
 
   @override
-  String get kidsShowsSayIt => 'Say it';
+  String get kidsShowsSayIt => 'Söyle';
 
   @override
-  String get kidsShowsSpellIt => 'Spell it';
+  String get kidsShowsSpellIt => 'Harf harf yaz';
 
   @override
-  String get kidsShowsEmpty => 'No shows here yet';
+  String get kidsShowsEmpty => 'Burada henüz dizi yok';
 
   @override
-  String get kidsSpellPickLetter => 'Pick a letter';
+  String get kidsSpellPickLetter => 'Bir harf seç';
 
   @override
   String kidsSpellNoMatch(String letters) {
-    return 'Nothing called “$letters”';
+    return '“$letters” adında bir şey yok';
   }
 
   @override
-  String get kidsSpellTryAnother => 'Try another letter, or pick one of these';
+  String get kidsSpellTryAnother =>
+      'Başka bir harf dene ya da bunlardan birini seç';
 
   @override
-  String get kidsMoviesTitle => 'My Movies';
+  String get kidsMoviesTitle => 'Filmlerim';
 
   @override
-  String get kidsMoviesEmpty => 'No movies here yet';
+  String get kidsMoviesEmpty => 'Burada henüz film yok';
 
   @override
-  String get kidsGamesTitle => 'My Games';
+  String get kidsGamesTitle => 'Oyunlarım';
 
   @override
-  String get kidsGamesEmpty => 'No games here yet';
+  String get kidsGamesEmpty => 'Burada henüz oyun yok';
 
   @override
   String kidsHomeGreeting(String name) {
-    return 'Hi, $name!';
+    return 'Merhaba, $name!';
   }
 
   @override
   String kidsModeAsk(String names) {
-    return 'Ask $names';
+    return 'Sor: $names';
   }
 
   @override
   String get kidsModeAskSubtitle =>
-      'Sends them a message to turn off Kids Mode';
+      'Onlara Çocuk Modunu kapatmaları için mesaj gönderir';
 
   @override
   String kidsModeAskOr(String first, String last) {
-    return '$first or $last';
+    return '$first veya $last';
   }
 
   @override
   String kidsModeAskWaiting(String names) {
-    return 'Waiting for $names to answer';
+    return 'Cevap bekleniyor: $names';
   }
 
   @override
   String kidsModeAskYes(String title) {
-    return '$title said yes';
+    return '$title evet dedi';
   }
 
   @override
   String kidsModeAskNo(String title) {
-    return '$title said not now';
+    return '$title şimdi olmaz dedi';
   }
 
   @override
-  String get kidsModeAskEnded => 'Nobody answered. You can ask again later.';
+  String get kidsModeAskEnded =>
+      'Kimse cevap vermedi. Daha sonra tekrar sorabilirsin.';
 
   @override
-  String get kidsModeAskFailed => 'The message didn\'t go through. Try again.';
+  String get kidsModeAskFailed => 'Mesaj gitmedi. Tekrar dene.';
 
   @override
   String kidsAskTitle(String name) {
-    return '$name wants to leave Kids Mode';
+    return '$name Çocuk Modundan çıkmak istiyor';
   }
 
   @override
   String kidsAskBody(String name) {
-    return 'Approving turns off Kids Mode on the device $name is using.';
+    return 'Onaylarsanız, $name adlı kullanıcının cihazında Çocuk Modu kapanır.';
   }
 
   @override
   String kidsAskApproved(String name) {
-    return 'Kids Mode is turning off for $name';
+    return '$name için Çocuk Modu kapatılıyor';
   }
 
   @override
   String kidsAskDenied(String name) {
-    return 'Kids Mode stays on for $name';
+    return '$name için Çocuk Modu açık kalıyor';
   }
 
   @override
   String kidsAskAlreadyAnswered(String title) {
-    return '$title already answered';
+    return '$title zaten cevap verdi';
   }
 
   @override
-  String get kidsAskGone => 'This ask has ended';
+  String get kidsAskGone => 'Bu istek artık geçerli değil';
 
   @override
   String get kidsAskInKidsMode =>
-      'This device is in Kids Mode, so a grown-up has to answer on their own device.';
+      'Bu cihaz Çocuk Modunda, bu yüzden bir yetişkinin kendi cihazında cevap vermesi gerekir.';
 
   @override
   String kidsModePinToSwitchUser(String name) {
@@ -20236,69 +20498,67 @@ class AppLocalizationsTr extends AppLocalizations {
   String get shufflePickLoadFailed => 'Sunucudan yüklenemedi.';
 
   @override
-  String get subtitleSyncTitle => 'Sync to audio';
+  String get subtitleSyncTitle => 'Sesle eşitle';
 
   @override
-  String get subtitleSyncAction => 'Sync';
+  String get subtitleSyncAction => 'Eşitle';
 
   @override
-  String get subtitleSyncReset => 'Reset timing';
+  String get subtitleSyncReset => 'Zamanlamayı sıfırla';
 
   @override
-  String get subtitleSyncOriginalTiming => 'Original timing';
+  String get subtitleSyncOriginalTiming => 'Orijinal zamanlama';
 
   @override
   String get subtitleSyncHint =>
-      'The server listens to the audio and moves the subtitles to match. On a long video this can take a few minutes.';
+      'Sunucu sesi dinler ve altyazıları buna uyacak şekilde kaydırır. Uzun videolarda bu işlem birkaç dakika sürebilir.';
 
   @override
-  String get subtitleSyncQueued => 'Waiting for the server';
+  String get subtitleSyncQueued => 'Sunucu bekleniyor';
 
   @override
-  String get subtitleSyncAnalyzing => 'Listening to the audio';
+  String get subtitleSyncAnalyzing => 'Ses dinleniyor';
 
   @override
-  String get subtitleSyncMatching => 'Matching the subtitles';
+  String get subtitleSyncMatching => 'Altyazılar eşleştiriliyor';
 
   @override
-  String get subtitleSyncAlreadySynced =>
-      'The subtitles already match the audio.';
+  String get subtitleSyncAlreadySynced => 'Altyazılar zaten sesle eşleşiyor.';
 
   @override
   String get subtitleSyncNoMatch =>
-      'These subtitles don\'t match the audio. They\'re probably for another release.';
+      'Bu altyazılar sesle eşleşmiyor. Muhtemelen başka bir sürüme aittir.';
 
   @override
-  String get subtitleSyncNoAudio =>
-      'The server can\'t read this video\'s audio.';
+  String get subtitleSyncNoAudio => 'Sunucu bu videonun sesini okuyamıyor.';
 
   @override
   String get subtitleSyncUnavailable =>
-      'The server can\'t sync subtitles right now. Try again later.';
+      'Sunucu şu anda altyazı eşitleyemiyor. Daha sonra tekrar deneyin.';
 
   @override
   String get subtitleSyncChanged =>
-      'The subtitles changed while they were being synced. Try again.';
+      'Altyazılar eşitlenirken değişti. Tekrar deneyin.';
 
   @override
-  String get subtitleSyncFailed => 'The subtitles couldn\'t be synced.';
+  String get subtitleSyncFailed => 'Altyazılar eşitlenemedi.';
 
   @override
-  String get subtitleSyncResetDone => 'Original timing restored.';
+  String get subtitleSyncResetDone => 'Orijinal zamanlama geri yüklendi.';
 
   @override
   String get subtitleSyncError =>
-      'Couldn\'t reach the server\'s subtitle sync.';
+      'Sunucunun altyazı eşitleme hizmetine ulaşılamadı.';
 
   @override
-  String get subtitleSyncForbidden => 'This account can\'t sync subtitles.';
+  String get subtitleSyncForbidden => 'Bu hesapla altyazı eşitlenemez.';
 
   @override
   String subtitleSyncSynced(String offset) {
-    return 'Synced ($offset)';
+    return 'Eşitlendi ($offset)';
   }
 
   @override
   String get subtitleSyncStillRunning =>
-      'The server is still syncing. The new timing shows the next time the subtitles load.';
+      'Sunucu hâlâ eşitliyor. Yeni zamanlama, altyazılar bir sonraki yüklendiğinde görünür.';
 }

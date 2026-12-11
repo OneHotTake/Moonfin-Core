@@ -2740,6 +2740,266 @@ class AppLocalizationsCa extends AppLocalizations {
   String get now => 'Ara';
 
   @override
+  String get sportsReplays => 'Replays';
+
+  @override
+  String get sportsWatchReplay => 'Watch Replay';
+
+  @override
+  String get sportsReplayDvrEdition => 'DVR Recording';
+
+  @override
+  String get sportsReplayLibraryEdition => 'Library Replay';
+
+  @override
+  String get sportsReplayFullGame => 'Full Game';
+
+  @override
+  String get sportsReplayCondensed => 'Condensed';
+
+  @override
+  String get sportsReplayHighlights => 'Highlights';
+
+  @override
+  String get sportsReplayUnavailable => 'This replay is no longer available.';
+
+  @override
+  String get sportsFindTeam => 'Find a Team';
+
+  @override
+  String get sportsScheduleUnavailable => 'Couldn’t load the sports schedule';
+
+  @override
+  String get sportsScheduleChanges => 'Schedule Changes';
+
+  @override
+  String get sportsRecordGame => 'Record Game';
+
+  @override
+  String get sportsGameTimeUnconfirmed =>
+      'Couldn’t confirm the channel or time. Check the TV guide.';
+
+  @override
+  String get sportsRecordingUnavailable =>
+      'Couldn’t set the recording. Try again or open the TV guide.';
+
+  @override
+  String get sportsRecordingPending =>
+      'The server is checking your recording request. Check the Live TV schedule for updates.';
+
+  @override
+  String sportsRecordingSet(String game, String airing) {
+    return 'Recording set for $game · $airing';
+  }
+
+  @override
+  String sportsAlreadyRecording(String airing) {
+    return 'This game is already set to record · $airing';
+  }
+
+  @override
+  String get sportsGuide => 'Sports Guide';
+
+  @override
+  String get sportsNoGuideListings =>
+      'No sports listings in the next few hours';
+
+  @override
+  String get sportsFollowing => 'Following';
+
+  @override
+  String get sportsFollowedFixtures => 'Followed Fixtures';
+
+  @override
+  String get sportsShowOnHome => 'Show on Home';
+
+  @override
+  String get sportsFollowTeams => 'Follow Teams';
+
+  @override
+  String get sportsFollowLeague => 'Follow League';
+
+  @override
+  String get sportsStandings => 'Standings';
+
+  @override
+  String get sportsShowScores => 'Show Scores';
+
+  @override
+  String get sportsLiveNow => 'Live Now';
+
+  @override
+  String get sportsUpcoming => 'Upcoming Games';
+
+  @override
+  String get sportsRecordingPasses => 'Recording Passes';
+
+  @override
+  String get sportsRecordSeason => 'Record Season';
+
+  @override
+  String get sportsRecordTeam => 'Record Team';
+
+  @override
+  String get sportsSeasonPass => 'Season Pass';
+
+  @override
+  String get sportsTeamPass => 'Team Pass';
+
+  @override
+  String get sportsPassWhileClosed =>
+      'Your server schedules games on your DVR, even when Moonfin is closed.';
+
+  @override
+  String get sportsPassSeasonYear => 'Season Year';
+
+  @override
+  String get sportsPassIncludePreseason => 'Include preseason';
+
+  @override
+  String get sportsPassPreview => 'Preview Games';
+
+  @override
+  String get sportsPassRefresh => 'Refresh Passes';
+
+  @override
+  String get sportsPassSaving =>
+      'Your pass is saved. Check back here for scheduled games.';
+
+  @override
+  String get sportsPassNoGames =>
+      'No upcoming games in this window. Your pass can still watch for new games.';
+
+  @override
+  String get sportsCreatePass => 'Create Pass';
+
+  @override
+  String get sportsPassUpcomingWindow => 'Upcoming Games in the Next 8 Days';
+
+  @override
+  String get sportsPassPaused => 'Paused';
+
+  @override
+  String get sportsPassReady => 'Ready to schedule';
+
+  @override
+  String get sportsPassWaitingGuide => 'Waiting for a TV guide listing';
+
+  @override
+  String get sportsPassReview => 'Needs review';
+
+  @override
+  String get sportsPassPending => 'Waiting for DVR confirmation';
+
+  @override
+  String get sportsPassScheduled => 'Scheduled';
+
+  @override
+  String get sportsPassRecording => 'Recording';
+
+  @override
+  String get sportsPassCompleted => 'DVR finished';
+
+  @override
+  String get sportsPassSkipped => 'Skipped';
+
+  @override
+  String get sportsPassSkip => 'Skip This Game';
+
+  @override
+  String get sportsPassUndoSkip => 'Restore This Game';
+
+  @override
+  String get sportsPassExistingReservations =>
+      'Pausing a pass keeps recordings already scheduled. Manage those in Live TV Schedule.';
+
+  @override
+  String get sportsToday => 'Today';
+
+  @override
+  String get sportsYesterday => 'Yesterday';
+
+  @override
+  String get sportsMyTeams => 'My Teams';
+
+  @override
+  String get sportsOnYourChannels => 'On Your Channels';
+
+  @override
+  String get sportsSeasonAverages => 'Season Averages';
+
+  @override
+  String get sportsFollow => 'Follow';
+
+  @override
+  String sportsFollowTeam(String team) {
+    return 'Follow $team';
+  }
+
+  @override
+  String sportsUnfollowTeam(String team) {
+    return 'Unfollow $team';
+  }
+
+  @override
+  String get sportsResults => 'Results';
+
+  @override
+  String get sportsWatchLive => 'Watch Live';
+
+  @override
+  String get sportsChooseChannel => 'Choose Channel';
+
+  @override
+  String get sportsNoVerifiedBroadcast =>
+      'This game isn’t on your TV guide yet';
+
+  @override
+  String get sportsFormulaOne => 'Formula 1';
+
+  @override
+  String get sportsF1Drivers => 'Driver Standings';
+
+  @override
+  String get sportsF1Constructors => 'Constructor Standings';
+
+  @override
+  String get sportsPracticeOne => 'Practice 1';
+
+  @override
+  String get sportsPracticeTwo => 'Practice 2';
+
+  @override
+  String get sportsPracticeThree => 'Practice 3';
+
+  @override
+  String get sportsSprintQualifying => 'Sprint Qualifying';
+
+  @override
+  String get sportsSprint => 'Sprint';
+
+  @override
+  String get sportsQualifying => 'Qualifying';
+
+  @override
+  String get sportsRace => 'Race';
+
+  @override
+  String get sportsTimeTbd => 'Time TBD';
+
+  @override
+  String get sportsStats => 'Stats';
+
+  @override
+  String get sportsLineups => 'Starting Lineups';
+
+  @override
+  String get sportsTimeline => 'Play Timeline';
+
+  @override
+  String get sportsMorePlays => 'More Plays';
+
+  @override
   String get sports => 'Esports';
 
   @override
@@ -12154,114 +12414,117 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get kidsModeNoPin =>
-      'There\'s no Kids Mode PIN on this device, so Kids Mode stays on. Clearing the app\'s data turns it off.';
+      'No hi ha cap PIN del mode infantil en aquest dispositiu, així que el mode infantil es manté activat. Si esborres les dades de l\'aplicació, es desactiva.';
 
   @override
-  String get kidsShowsTitle => 'My Shows';
+  String get kidsShowsTitle => 'Les meves sèries';
 
   @override
-  String get kidsShowsSayIt => 'Say it';
+  String get kidsShowsSayIt => 'Digues-ho';
 
   @override
-  String get kidsShowsSpellIt => 'Spell it';
+  String get kidsShowsSpellIt => 'Lletreja-ho';
 
   @override
-  String get kidsShowsEmpty => 'No shows here yet';
+  String get kidsShowsEmpty => 'Encara no hi ha sèries aquí';
 
   @override
-  String get kidsSpellPickLetter => 'Pick a letter';
+  String get kidsSpellPickLetter => 'Tria una lletra';
 
   @override
   String kidsSpellNoMatch(String letters) {
-    return 'Nothing called “$letters”';
+    return 'No hi ha res que es digui «$letters»';
   }
 
   @override
-  String get kidsSpellTryAnother => 'Try another letter, or pick one of these';
+  String get kidsSpellTryAnother =>
+      'Prova una altra lletra o tria\'n un d\'aquests';
 
   @override
-  String get kidsMoviesTitle => 'My Movies';
+  String get kidsMoviesTitle => 'Les meves pel·lícules';
 
   @override
-  String get kidsMoviesEmpty => 'No movies here yet';
+  String get kidsMoviesEmpty => 'Encara no hi ha pel·lícules aquí';
 
   @override
-  String get kidsGamesTitle => 'My Games';
+  String get kidsGamesTitle => 'Els meus jocs';
 
   @override
-  String get kidsGamesEmpty => 'No games here yet';
+  String get kidsGamesEmpty => 'Encara no hi ha jocs aquí';
 
   @override
   String kidsHomeGreeting(String name) {
-    return 'Hi, $name!';
+    return 'Hola, $name!';
   }
 
   @override
   String kidsModeAsk(String names) {
-    return 'Ask $names';
+    return 'Demana-ho a $names';
   }
 
   @override
   String get kidsModeAskSubtitle =>
-      'Sends them a message to turn off Kids Mode';
+      'Els envia un missatge perquè desactivin el mode infantil';
 
   @override
   String kidsModeAskOr(String first, String last) {
-    return '$first or $last';
+    return '$first o $last';
   }
 
   @override
   String kidsModeAskWaiting(String names) {
-    return 'Waiting for $names to answer';
+    return 'S\'està esperant que $names respongui';
   }
 
   @override
   String kidsModeAskYes(String title) {
-    return '$title said yes';
+    return '$title ha dit que sí';
   }
 
   @override
   String kidsModeAskNo(String title) {
-    return '$title said not now';
+    return '$title ha dit que ara no';
   }
 
   @override
-  String get kidsModeAskEnded => 'Nobody answered. You can ask again later.';
+  String get kidsModeAskEnded =>
+      'No ha respost ningú. Ho pots tornar a demanar més tard.';
 
   @override
-  String get kidsModeAskFailed => 'The message didn\'t go through. Try again.';
+  String get kidsModeAskFailed =>
+      'No s\'ha pogut enviar el missatge. Torna-ho a provar.';
 
   @override
   String kidsAskTitle(String name) {
-    return '$name wants to leave Kids Mode';
+    return '$name vol sortir del mode infantil';
   }
 
   @override
   String kidsAskBody(String name) {
-    return 'Approving turns off Kids Mode on the device $name is using.';
+    return 'Si ho aproves, es desactivarà el mode infantil al dispositiu que fa servir $name.';
   }
 
   @override
   String kidsAskApproved(String name) {
-    return 'Kids Mode is turning off for $name';
+    return 'S\'està desactivant el mode infantil per a $name';
   }
 
   @override
   String kidsAskDenied(String name) {
-    return 'Kids Mode stays on for $name';
+    return 'El mode infantil continua activat per a $name';
   }
 
   @override
   String kidsAskAlreadyAnswered(String title) {
-    return '$title already answered';
+    return '$title ja ha respost';
   }
 
   @override
-  String get kidsAskGone => 'This ask has ended';
+  String get kidsAskGone => 'Aquesta sol·licitud ja ha acabat';
 
   @override
   String get kidsAskInKidsMode =>
-      'This device is in Kids Mode, so a grown-up has to answer on their own device.';
+      'Aquest dispositiu és en mode infantil, així que un adult ha de respondre des del seu propi dispositiu.';
 
   @override
   String kidsModePinToSwitchUser(String name) {
@@ -12269,10 +12532,10 @@ class AppLocalizationsCa extends AppLocalizations {
   }
 
   @override
-  String get kidsPlayerWords => 'Words on screen';
+  String get kidsPlayerWords => 'Paraules a la pantalla';
 
   @override
-  String get kidsPlayerAlmostDone => 'Almost done!';
+  String get kidsPlayerAlmostDone => 'Ja gairebé està!';
 
   @override
   String get pinIncorrect => 'PIN incorrecte';

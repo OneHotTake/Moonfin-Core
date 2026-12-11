@@ -4744,6 +4744,492 @@ abstract class AppLocalizations {
   /// **'Now'**
   String get now;
 
+  /// No description provided for @sportsReplays.
+  ///
+  /// In en, this message translates to:
+  /// **'Replays'**
+  String get sportsReplays;
+
+  /// No description provided for @sportsWatchReplay.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch Replay'**
+  String get sportsWatchReplay;
+
+  /// No description provided for @sportsReplayDvrEdition.
+  ///
+  /// In en, this message translates to:
+  /// **'DVR Recording'**
+  String get sportsReplayDvrEdition;
+
+  /// No description provided for @sportsReplayLibraryEdition.
+  ///
+  /// In en, this message translates to:
+  /// **'Library Replay'**
+  String get sportsReplayLibraryEdition;
+
+  /// No description provided for @sportsReplayFullGame.
+  ///
+  /// In en, this message translates to:
+  /// **'Full Game'**
+  String get sportsReplayFullGame;
+
+  /// No description provided for @sportsReplayCondensed.
+  ///
+  /// In en, this message translates to:
+  /// **'Condensed'**
+  String get sportsReplayCondensed;
+
+  /// No description provided for @sportsReplayHighlights.
+  ///
+  /// In en, this message translates to:
+  /// **'Highlights'**
+  String get sportsReplayHighlights;
+
+  /// No description provided for @sportsReplayUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This replay is no longer available.'**
+  String get sportsReplayUnavailable;
+
+  /// No description provided for @sportsFindTeam.
+  ///
+  /// In en, this message translates to:
+  /// **'Find a Team'**
+  String get sportsFindTeam;
+
+  /// No description provided for @sportsScheduleUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load the sports schedule'**
+  String get sportsScheduleUnavailable;
+
+  /// No description provided for @sportsScheduleChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule Changes'**
+  String get sportsScheduleChanges;
+
+  /// No description provided for @sportsRecordGame.
+  ///
+  /// In en, this message translates to:
+  /// **'Record Game'**
+  String get sportsRecordGame;
+
+  /// No description provided for @sportsGameTimeUnconfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t confirm the channel or time. Check the TV guide.'**
+  String get sportsGameTimeUnconfirmed;
+
+  /// No description provided for @sportsRecordingUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t set the recording. Try again or open the TV guide.'**
+  String get sportsRecordingUnavailable;
+
+  /// No description provided for @sportsRecordingPending.
+  ///
+  /// In en, this message translates to:
+  /// **'The server is checking your recording request. Check the Live TV schedule for updates.'**
+  String get sportsRecordingPending;
+
+  /// No description provided for @sportsRecordingSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Recording set for {game} · {airing}'**
+  String sportsRecordingSet(String game, String airing);
+
+  /// No description provided for @sportsAlreadyRecording.
+  ///
+  /// In en, this message translates to:
+  /// **'This game is already set to record · {airing}'**
+  String sportsAlreadyRecording(String airing);
+
+  /// No description provided for @sportsGuide.
+  ///
+  /// In en, this message translates to:
+  /// **'Sports Guide'**
+  String get sportsGuide;
+
+  /// No description provided for @sportsNoGuideListings.
+  ///
+  /// In en, this message translates to:
+  /// **'No sports listings in the next few hours'**
+  String get sportsNoGuideListings;
+
+  /// No description provided for @sportsFollowing.
+  ///
+  /// In en, this message translates to:
+  /// **'Following'**
+  String get sportsFollowing;
+
+  /// No description provided for @sportsFollowedFixtures.
+  ///
+  /// In en, this message translates to:
+  /// **'Followed Fixtures'**
+  String get sportsFollowedFixtures;
+
+  /// No description provided for @sportsShowOnHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Show on Home'**
+  String get sportsShowOnHome;
+
+  /// No description provided for @sportsFollowTeams.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow Teams'**
+  String get sportsFollowTeams;
+
+  /// No description provided for @sportsFollowLeague.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow League'**
+  String get sportsFollowLeague;
+
+  /// No description provided for @sportsStandings.
+  ///
+  /// In en, this message translates to:
+  /// **'Standings'**
+  String get sportsStandings;
+
+  /// No description provided for @sportsShowScores.
+  ///
+  /// In en, this message translates to:
+  /// **'Show Scores'**
+  String get sportsShowScores;
+
+  /// No description provided for @sportsLiveNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Live Now'**
+  String get sportsLiveNow;
+
+  /// No description provided for @sportsUpcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming Games'**
+  String get sportsUpcoming;
+
+  /// No description provided for @sportsRecordingPasses.
+  ///
+  /// In en, this message translates to:
+  /// **'Recording Passes'**
+  String get sportsRecordingPasses;
+
+  /// No description provided for @sportsRecordSeason.
+  ///
+  /// In en, this message translates to:
+  /// **'Record Season'**
+  String get sportsRecordSeason;
+
+  /// No description provided for @sportsRecordTeam.
+  ///
+  /// In en, this message translates to:
+  /// **'Record Team'**
+  String get sportsRecordTeam;
+
+  /// No description provided for @sportsSeasonPass.
+  ///
+  /// In en, this message translates to:
+  /// **'Season Pass'**
+  String get sportsSeasonPass;
+
+  /// No description provided for @sportsTeamPass.
+  ///
+  /// In en, this message translates to:
+  /// **'Team Pass'**
+  String get sportsTeamPass;
+
+  /// No description provided for @sportsPassWhileClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your server schedules games on your DVR, even when Moonfin is closed.'**
+  String get sportsPassWhileClosed;
+
+  /// No description provided for @sportsPassSeasonYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Season Year'**
+  String get sportsPassSeasonYear;
+
+  /// No description provided for @sportsPassIncludePreseason.
+  ///
+  /// In en, this message translates to:
+  /// **'Include preseason'**
+  String get sportsPassIncludePreseason;
+
+  /// No description provided for @sportsPassPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview Games'**
+  String get sportsPassPreview;
+
+  /// No description provided for @sportsPassRefresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh Passes'**
+  String get sportsPassRefresh;
+
+  /// No description provided for @sportsPassSaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Your pass is saved. Check back here for scheduled games.'**
+  String get sportsPassSaving;
+
+  /// No description provided for @sportsPassNoGames.
+  ///
+  /// In en, this message translates to:
+  /// **'No upcoming games in this window. Your pass can still watch for new games.'**
+  String get sportsPassNoGames;
+
+  /// No description provided for @sportsCreatePass.
+  ///
+  /// In en, this message translates to:
+  /// **'Create Pass'**
+  String get sportsCreatePass;
+
+  /// No description provided for @sportsPassUpcomingWindow.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming Games in the Next 8 Days'**
+  String get sportsPassUpcomingWindow;
+
+  /// No description provided for @sportsPassPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get sportsPassPaused;
+
+  /// No description provided for @sportsPassReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to schedule'**
+  String get sportsPassReady;
+
+  /// No description provided for @sportsPassWaitingGuide.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for a TV guide listing'**
+  String get sportsPassWaitingGuide;
+
+  /// No description provided for @sportsPassReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs review'**
+  String get sportsPassReview;
+
+  /// No description provided for @sportsPassPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for DVR confirmation'**
+  String get sportsPassPending;
+
+  /// No description provided for @sportsPassScheduled.
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduled'**
+  String get sportsPassScheduled;
+
+  /// No description provided for @sportsPassRecording.
+  ///
+  /// In en, this message translates to:
+  /// **'Recording'**
+  String get sportsPassRecording;
+
+  /// No description provided for @sportsPassCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'DVR finished'**
+  String get sportsPassCompleted;
+
+  /// No description provided for @sportsPassSkipped.
+  ///
+  /// In en, this message translates to:
+  /// **'Skipped'**
+  String get sportsPassSkipped;
+
+  /// No description provided for @sportsPassSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip This Game'**
+  String get sportsPassSkip;
+
+  /// No description provided for @sportsPassUndoSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore This Game'**
+  String get sportsPassUndoSkip;
+
+  /// No description provided for @sportsPassExistingReservations.
+  ///
+  /// In en, this message translates to:
+  /// **'Pausing a pass keeps recordings already scheduled. Manage those in Live TV Schedule.'**
+  String get sportsPassExistingReservations;
+
+  /// No description provided for @sportsToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get sportsToday;
+
+  /// No description provided for @sportsYesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday'**
+  String get sportsYesterday;
+
+  /// No description provided for @sportsMyTeams.
+  ///
+  /// In en, this message translates to:
+  /// **'My Teams'**
+  String get sportsMyTeams;
+
+  /// No description provided for @sportsOnYourChannels.
+  ///
+  /// In en, this message translates to:
+  /// **'On Your Channels'**
+  String get sportsOnYourChannels;
+
+  /// No description provided for @sportsSeasonAverages.
+  ///
+  /// In en, this message translates to:
+  /// **'Season Averages'**
+  String get sportsSeasonAverages;
+
+  /// No description provided for @sportsFollow.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow'**
+  String get sportsFollow;
+
+  /// No description provided for @sportsFollowTeam.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow {team}'**
+  String sportsFollowTeam(String team);
+
+  /// No description provided for @sportsUnfollowTeam.
+  ///
+  /// In en, this message translates to:
+  /// **'Unfollow {team}'**
+  String sportsUnfollowTeam(String team);
+
+  /// No description provided for @sportsResults.
+  ///
+  /// In en, this message translates to:
+  /// **'Results'**
+  String get sportsResults;
+
+  /// No description provided for @sportsWatchLive.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch Live'**
+  String get sportsWatchLive;
+
+  /// No description provided for @sportsChooseChannel.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose Channel'**
+  String get sportsChooseChannel;
+
+  /// No description provided for @sportsNoVerifiedBroadcast.
+  ///
+  /// In en, this message translates to:
+  /// **'This game isn’t on your TV guide yet'**
+  String get sportsNoVerifiedBroadcast;
+
+  /// No description provided for @sportsFormulaOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Formula 1'**
+  String get sportsFormulaOne;
+
+  /// No description provided for @sportsF1Drivers.
+  ///
+  /// In en, this message translates to:
+  /// **'Driver Standings'**
+  String get sportsF1Drivers;
+
+  /// No description provided for @sportsF1Constructors.
+  ///
+  /// In en, this message translates to:
+  /// **'Constructor Standings'**
+  String get sportsF1Constructors;
+
+  /// No description provided for @sportsPracticeOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Practice 1'**
+  String get sportsPracticeOne;
+
+  /// No description provided for @sportsPracticeTwo.
+  ///
+  /// In en, this message translates to:
+  /// **'Practice 2'**
+  String get sportsPracticeTwo;
+
+  /// No description provided for @sportsPracticeThree.
+  ///
+  /// In en, this message translates to:
+  /// **'Practice 3'**
+  String get sportsPracticeThree;
+
+  /// No description provided for @sportsSprintQualifying.
+  ///
+  /// In en, this message translates to:
+  /// **'Sprint Qualifying'**
+  String get sportsSprintQualifying;
+
+  /// No description provided for @sportsSprint.
+  ///
+  /// In en, this message translates to:
+  /// **'Sprint'**
+  String get sportsSprint;
+
+  /// No description provided for @sportsQualifying.
+  ///
+  /// In en, this message translates to:
+  /// **'Qualifying'**
+  String get sportsQualifying;
+
+  /// No description provided for @sportsRace.
+  ///
+  /// In en, this message translates to:
+  /// **'Race'**
+  String get sportsRace;
+
+  /// No description provided for @sportsTimeTbd.
+  ///
+  /// In en, this message translates to:
+  /// **'Time TBD'**
+  String get sportsTimeTbd;
+
+  /// No description provided for @sportsStats.
+  ///
+  /// In en, this message translates to:
+  /// **'Stats'**
+  String get sportsStats;
+
+  /// No description provided for @sportsLineups.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting Lineups'**
+  String get sportsLineups;
+
+  /// No description provided for @sportsTimeline.
+  ///
+  /// In en, this message translates to:
+  /// **'Play Timeline'**
+  String get sportsTimeline;
+
+  /// No description provided for @sportsMorePlays.
+  ///
+  /// In en, this message translates to:
+  /// **'More Plays'**
+  String get sportsMorePlays;
+
   /// Sports category filter label
   ///
   /// In en, this message translates to:

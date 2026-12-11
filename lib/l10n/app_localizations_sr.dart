@@ -2750,6 +2750,266 @@ class AppLocalizationsSr extends AppLocalizations {
   String get now => 'Сада';
 
   @override
+  String get sportsReplays => 'Replays';
+
+  @override
+  String get sportsWatchReplay => 'Watch Replay';
+
+  @override
+  String get sportsReplayDvrEdition => 'DVR Recording';
+
+  @override
+  String get sportsReplayLibraryEdition => 'Library Replay';
+
+  @override
+  String get sportsReplayFullGame => 'Full Game';
+
+  @override
+  String get sportsReplayCondensed => 'Condensed';
+
+  @override
+  String get sportsReplayHighlights => 'Highlights';
+
+  @override
+  String get sportsReplayUnavailable => 'This replay is no longer available.';
+
+  @override
+  String get sportsFindTeam => 'Find a Team';
+
+  @override
+  String get sportsScheduleUnavailable => 'Couldn’t load the sports schedule';
+
+  @override
+  String get sportsScheduleChanges => 'Schedule Changes';
+
+  @override
+  String get sportsRecordGame => 'Record Game';
+
+  @override
+  String get sportsGameTimeUnconfirmed =>
+      'Couldn’t confirm the channel or time. Check the TV guide.';
+
+  @override
+  String get sportsRecordingUnavailable =>
+      'Couldn’t set the recording. Try again or open the TV guide.';
+
+  @override
+  String get sportsRecordingPending =>
+      'The server is checking your recording request. Check the Live TV schedule for updates.';
+
+  @override
+  String sportsRecordingSet(String game, String airing) {
+    return 'Recording set for $game · $airing';
+  }
+
+  @override
+  String sportsAlreadyRecording(String airing) {
+    return 'This game is already set to record · $airing';
+  }
+
+  @override
+  String get sportsGuide => 'Sports Guide';
+
+  @override
+  String get sportsNoGuideListings =>
+      'No sports listings in the next few hours';
+
+  @override
+  String get sportsFollowing => 'Following';
+
+  @override
+  String get sportsFollowedFixtures => 'Followed Fixtures';
+
+  @override
+  String get sportsShowOnHome => 'Show on Home';
+
+  @override
+  String get sportsFollowTeams => 'Follow Teams';
+
+  @override
+  String get sportsFollowLeague => 'Follow League';
+
+  @override
+  String get sportsStandings => 'Standings';
+
+  @override
+  String get sportsShowScores => 'Show Scores';
+
+  @override
+  String get sportsLiveNow => 'Live Now';
+
+  @override
+  String get sportsUpcoming => 'Upcoming Games';
+
+  @override
+  String get sportsRecordingPasses => 'Recording Passes';
+
+  @override
+  String get sportsRecordSeason => 'Record Season';
+
+  @override
+  String get sportsRecordTeam => 'Record Team';
+
+  @override
+  String get sportsSeasonPass => 'Season Pass';
+
+  @override
+  String get sportsTeamPass => 'Team Pass';
+
+  @override
+  String get sportsPassWhileClosed =>
+      'Your server schedules games on your DVR, even when Moonfin is closed.';
+
+  @override
+  String get sportsPassSeasonYear => 'Season Year';
+
+  @override
+  String get sportsPassIncludePreseason => 'Include preseason';
+
+  @override
+  String get sportsPassPreview => 'Preview Games';
+
+  @override
+  String get sportsPassRefresh => 'Refresh Passes';
+
+  @override
+  String get sportsPassSaving =>
+      'Your pass is saved. Check back here for scheduled games.';
+
+  @override
+  String get sportsPassNoGames =>
+      'No upcoming games in this window. Your pass can still watch for new games.';
+
+  @override
+  String get sportsCreatePass => 'Create Pass';
+
+  @override
+  String get sportsPassUpcomingWindow => 'Upcoming Games in the Next 8 Days';
+
+  @override
+  String get sportsPassPaused => 'Paused';
+
+  @override
+  String get sportsPassReady => 'Ready to schedule';
+
+  @override
+  String get sportsPassWaitingGuide => 'Waiting for a TV guide listing';
+
+  @override
+  String get sportsPassReview => 'Needs review';
+
+  @override
+  String get sportsPassPending => 'Waiting for DVR confirmation';
+
+  @override
+  String get sportsPassScheduled => 'Scheduled';
+
+  @override
+  String get sportsPassRecording => 'Recording';
+
+  @override
+  String get sportsPassCompleted => 'DVR finished';
+
+  @override
+  String get sportsPassSkipped => 'Skipped';
+
+  @override
+  String get sportsPassSkip => 'Skip This Game';
+
+  @override
+  String get sportsPassUndoSkip => 'Restore This Game';
+
+  @override
+  String get sportsPassExistingReservations =>
+      'Pausing a pass keeps recordings already scheduled. Manage those in Live TV Schedule.';
+
+  @override
+  String get sportsToday => 'Today';
+
+  @override
+  String get sportsYesterday => 'Yesterday';
+
+  @override
+  String get sportsMyTeams => 'My Teams';
+
+  @override
+  String get sportsOnYourChannels => 'On Your Channels';
+
+  @override
+  String get sportsSeasonAverages => 'Season Averages';
+
+  @override
+  String get sportsFollow => 'Follow';
+
+  @override
+  String sportsFollowTeam(String team) {
+    return 'Follow $team';
+  }
+
+  @override
+  String sportsUnfollowTeam(String team) {
+    return 'Unfollow $team';
+  }
+
+  @override
+  String get sportsResults => 'Results';
+
+  @override
+  String get sportsWatchLive => 'Watch Live';
+
+  @override
+  String get sportsChooseChannel => 'Choose Channel';
+
+  @override
+  String get sportsNoVerifiedBroadcast =>
+      'This game isn’t on your TV guide yet';
+
+  @override
+  String get sportsFormulaOne => 'Formula 1';
+
+  @override
+  String get sportsF1Drivers => 'Driver Standings';
+
+  @override
+  String get sportsF1Constructors => 'Constructor Standings';
+
+  @override
+  String get sportsPracticeOne => 'Practice 1';
+
+  @override
+  String get sportsPracticeTwo => 'Practice 2';
+
+  @override
+  String get sportsPracticeThree => 'Practice 3';
+
+  @override
+  String get sportsSprintQualifying => 'Sprint Qualifying';
+
+  @override
+  String get sportsSprint => 'Sprint';
+
+  @override
+  String get sportsQualifying => 'Qualifying';
+
+  @override
+  String get sportsRace => 'Race';
+
+  @override
+  String get sportsTimeTbd => 'Time TBD';
+
+  @override
+  String get sportsStats => 'Stats';
+
+  @override
+  String get sportsLineups => 'Starting Lineups';
+
+  @override
+  String get sportsTimeline => 'Play Timeline';
+
+  @override
+  String get sportsMorePlays => 'More Plays';
+
+  @override
   String get sports => 'Спорт';
 
   @override
