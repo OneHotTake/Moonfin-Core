@@ -11,6 +11,7 @@ enum BottomNavTab {
   liveTv,
   discover,
   calendar,
+  sports,
 }
 
 const int kMaxPinnedBottomNavTabs = 3;
@@ -24,6 +25,7 @@ const List<BottomNavTab> _autoOrder = [
   BottomNavTab.discover,
   BottomNavTab.genres,
   BottomNavTab.calendar,
+  BottomNavTab.sports,
 ];
 
 final Map<String, BottomNavTab> _byName = {
@@ -64,6 +66,7 @@ class BottomNavTabGates {
   final bool showSeerr;
   final bool seerrAvailable;
   final bool showCalendar;
+  final bool showSports;
   final bool calendarAvailable;
 
   const BottomNavTabGates({
@@ -75,6 +78,7 @@ class BottomNavTabGates {
     this.showSeerr = true,
     this.seerrAvailable = false,
     this.showCalendar = true,
+    this.showSports = false,
     this.calendarAvailable = false,
   });
 
@@ -92,6 +96,7 @@ class BottomNavTabGates {
       showSeerr: prefs.get(UserPreferences.showSeerrButton),
       seerrAvailable: seerrAvailable,
       showCalendar: prefs.get(UserPreferences.showCalendarButton),
+      showSports: prefs.get(UserPreferences.showSportsButton),
       calendarAvailable: calendarAvailable,
     );
   }
@@ -106,6 +111,7 @@ class BottomNavTabGates {
         BottomNavTab.liveTv => !kidsMode && showLiveTv,
         BottomNavTab.discover => !kidsMode && showSeerr && seerrAvailable,
         BottomNavTab.calendar => !kidsMode && showCalendar && calendarAvailable,
+        BottomNavTab.sports => !kidsMode && showSports,
       };
 
   /// The tabs the bar shows between Home and You. Automatic pins follow the

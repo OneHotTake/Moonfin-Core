@@ -74,6 +74,10 @@ class Destinations {
   /// pushes and invite links land here.
   static const watchParty = '/watch-party';
   static const search = '/search';
+  static const sports = '/sports';
+  static const sportsFixtures = '/sports/fixtures';
+  static const sportsReplays = '/sports/replays';
+  static const formulaOne = '/sports/formula-one';
 
   /// Voice search, for when My Shows stands in for search in Kids Mode.
   static const searchVoice = '/search?typing=1&voice=1';
@@ -225,6 +229,7 @@ class Destinations {
     bool autoPlay = false,
     String? seasonContext,
     bool full = false,
+    bool rememberReplayEdition = false,
     String? libraryId,
   }) {
     // A book series id carries its name, which can hold a slash or a question
@@ -236,6 +241,7 @@ class Destinations {
       if (seasonContext != null && seasonContext.isNotEmpty)
         'seasonContext=${Uri.encodeQueryComponent(seasonContext)}',
       if (full) 'full=true',
+      if (rememberReplayEdition) 'rememberReplayEdition=true',
       if (libraryId != null) 'libraryId=$libraryId',
     ];
     return params.isEmpty ? base : '$base?${params.join('&')}';

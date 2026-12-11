@@ -330,8 +330,10 @@ class LiveTvGuideViewModel extends ChangeNotifier {
   LiveTvGuideViewModel(
     this._client, {
     ChannelSortBy? initialSortBy,
+    GuideFilter initialFilter = GuideFilter.all,
     DateTime Function()? now,
   }) : _sortBy = initialSortBy ?? _savedSortBy(),
+       _filter = initialFilter,
        _now = now ?? DateTime.now,
        _guideDate = (now ?? DateTime.now)(),
        _windowStart = (now ?? DateTime.now)(),
@@ -428,7 +430,7 @@ class LiveTvGuideViewModel extends ChangeNotifier {
 
   final Map<String, List<GuideProgram>> _programsByChannel = {};
 
-  GuideFilter _filter = GuideFilter.all;
+  GuideFilter _filter;
   GuideFilter get filter => _filter;
 
   /// The filters the guide offers

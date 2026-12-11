@@ -30,6 +30,7 @@ String bottomNavTabLabel(AppLocalizations l10n, BottomNavTab tab) =>
           ? GetIt.instance<SeerrPreferences>().labelOrDefault(l10n.seerr)
           : seerrBrand(l10n.seerr),
       BottomNavTab.calendar => l10n.calendar,
+      BottomNavTab.sports => l10n.sports,
     };
 
 /// [silo]: the active server is Silo, which calls approving another
@@ -102,6 +103,8 @@ Widget bottomNavTabIconWidget(
         fit: BoxFit.contain,
       ),
     BottomNavTab.discover => SeerrIcon(size: size, color: color, solid: active),
+    BottomNavTab.sports =>
+      adaptive(Icons.sports_rounded, Icons.sports_outlined),
     BottomNavTab.calendar =>
       adaptive(Icons.calendar_month_rounded, Icons.calendar_month_outlined),
   };
@@ -157,6 +160,7 @@ void openBottomNavTab(BuildContext context, BottomNavTab tab) {
     BottomNavTab.liveTv => Destinations.liveTvGuide,
     BottomNavTab.discover => Destinations.seerrDiscover,
     BottomNavTab.calendar => Destinations.calendar,
+    BottomNavTab.sports => Destinations.sports,
     BottomNavTab.libraries => null,
   };
   if (route == null) return;

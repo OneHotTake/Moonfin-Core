@@ -907,6 +907,14 @@ class _LeftSidebarState extends State<LeftSidebar> with RouteAware {
           current: _isActive(Destinations.seerrDiscover),
           onSelect: () => goTop(Destinations.seerrDiscover),
         ),
+      if (!kidsMode && _prefs.get(UserPreferences.showSportsButton))
+        NavEntry(
+          id: 'sports',
+          label: l10n.sports,
+          icon: Icons.sports_rounded,
+          current: _isActive(Destinations.sports),
+          onSelect: () => goTop(Destinations.sports),
+        ),
       if (!kidsMode &&
           _prefs.get(UserPreferences.showCalendarButton) &&
           sync.calendarAvailable)
@@ -1646,6 +1654,23 @@ class _LeftSidebarState extends State<LeftSidebar> with RouteAware {
                       }
                       _markNavigationAwayFromSidebar();
                       context.navigateTopLevel(Destinations.seerrDiscover);
+                    },
+                  ),
+                if (!kidsMode && _prefs.get(UserPreferences.showSportsButton))
+                  _SidebarItem(
+                    key: const ValueKey('sidebar-sports'),
+                    baseColor: nextMainSidebarColor(),
+                    icon: Icons.sports_rounded,
+                    label: l10n.sports,
+                    showLabel: _showLabels,
+                    onPressed: () {
+                      _onNavigate();
+                      if (_isActive(Destinations.sports)) {
+                        _exitSidebarToContent();
+                        return;
+                      }
+                      _markNavigationAwayFromSidebar();
+                      context.navigateTopLevel(Destinations.sports);
                     },
                   ),
                 if (!kidsMode &&

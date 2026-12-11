@@ -1652,6 +1652,24 @@ class _TopToolbarState extends State<TopToolbar> with RouteAware {
                   ),
                 ),
               ],
+              if (!kidsMode && _prefs.get(UserPreferences.showSportsButton)) ...[
+                _gap(),
+                _orderButton(
+                  order: (order++).toDouble(),
+                  child: ExpandableIconButton(
+                    key: const ValueKey('toolbar_sports'),
+                    selected: _isActive(Destinations.sports),
+                    forceExpanded: alwaysExpanded,
+                    baseColor: nextNavColor(),
+                    icon: Icons.sports_rounded,
+                    label: l10n.sports,
+                    onPressed: () {
+                      if (_isActive(Destinations.sports)) return;
+                      context.navigateTopLevel(Destinations.sports);
+                    },
+                  ),
+                ),
+              ],
               if (showCalendar) ...[
                 _gap(),
                 _orderButton(

@@ -6077,9 +6077,11 @@ class DetailActionButtonsState extends State<DetailActionButtons> {
             AppLocalizations.of(context).versionNumber(entry.key + 1);
         final subtitle = versionSummary(s).join(' | ');
         return TrackOption(
-          label: name,
+          label: widget.viewModel.replayEditionLabels
+              ? ReplayEditions.displayName(name)
+              : name,
           subtitle: subtitle.isNotEmpty ? subtitle : null,
-          labelMaxLines: null,
+          labelMaxLines: widget.viewModel.replayEditionLabels ? 1 : null,
           // On a phone the line can run past one row, and the size at its
           // end is what tells versions apart.
           subtitleMaxLines: 2,

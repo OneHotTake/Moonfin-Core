@@ -27,6 +27,7 @@ enum HomeRowType {
 
   /// Watch Parties, shown first while rooms exist. Not a layout section.
   watchParties,
+  sportsFixtures,
 }
 
 class HomeRow {

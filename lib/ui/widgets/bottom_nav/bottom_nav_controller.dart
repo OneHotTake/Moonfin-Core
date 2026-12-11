@@ -192,6 +192,7 @@ class BottomNavController extends ChangeNotifier {
         _prefs.get(UserPreferences.showLiveTvButton),
         _prefs.get(UserPreferences.showSeerrButton),
         _prefs.get(UserPreferences.showCalendarButton),
+        _prefs.get(UserPreferences.showSportsButton),
         _prefs.get(UserPreferences.showShuffleButton),
         _prefs.get(UserPreferences.syncPlayEnabled),
         _prefs.get(UserPreferences.showSyncPlayButton),

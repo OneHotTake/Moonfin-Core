@@ -326,6 +326,7 @@ class ItemDetailViewModel extends ChangeNotifier {
 
   /// The version the viewer picked in the version selector.
   String? pickedMediaSourceId;
+  final bool replayEditionLabels;
 
   /// The season the viewer was browsing when they opened this item. Only set
   /// when it differs from the item's own season, which happens for a special
@@ -930,6 +931,7 @@ class ItemDetailViewModel extends ChangeNotifier {
     required this.itemId,
     String? serverId,
     this.contextSeasonId,
+    this.replayEditionLabels = false,
     required MediaServerClient client,
     required ItemMutationRepository mutations,
     required MdbListRepository mdbListRepository,

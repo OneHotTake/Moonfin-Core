@@ -81,6 +81,7 @@ bool bottomNavTabMatchesRoute(BottomNavTab tab, String route) {
     BottomNavTab.liveTv => under(Destinations.liveTv),
     BottomNavTab.discover => under('/seerr'),
     BottomNavTab.calendar => under(Destinations.calendar),
+    BottomNavTab.sports => under(Destinations.sports),
   };
 }
 

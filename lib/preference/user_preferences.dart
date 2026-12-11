@@ -865,6 +865,15 @@ class UserPreferences extends ChangeNotifier {
     'pref_show_genres_button',
     'pref_show_favorites_button',
     'pref_show_live_tv_button',
+    'pref_show_sports_button',
+    'pref_sports_replay_library',
+    'pref_sports_replay_editions',
+    'pref_sports_home_row',
+    'pref_sports_follow_changes',
+    'pref_sports_team_follows',
+    'pref_sports_league_follows',
+    'pref_sports_show_scores',
+    'pref_sports_channel_choices',
     'pref_show_syncplay_button',
     'pref_show_downloads_button',
     'pref_show_libraries_in_toolbar',
@@ -2561,6 +2570,51 @@ class UserPreferences extends ChangeNotifier {
   static final showFavoritesButton = Preference(
     key: 'pref_show_favorites_button',
     defaultValue: true,
+  );
+
+  static final showSportsButton = Preference(
+    key: 'pref_show_sports_button',
+    defaultValue: false,
+  );
+
+  static final sportsHomeRow = Preference(
+    key: 'pref_sports_home_row',
+    defaultValue: false,
+  );
+
+  static final sportsFollowChanges = Preference(
+    key: 'pref_sports_follow_changes',
+    defaultValue: '',
+  );
+
+  static final sportsTeamFollows = Preference(
+    key: 'pref_sports_team_follows',
+    defaultValue: '',
+  );
+
+  static final sportsLeagueFollows = Preference(
+    key: 'pref_sports_league_follows',
+    defaultValue: '',
+  );
+
+  static final sportsChannelChoices = Preference(
+    key: 'pref_sports_channel_choices',
+    defaultValue: '',
+  );
+
+  static final sportsShowScores = Preference(
+    key: 'pref_sports_show_scores',
+    defaultValue: false,
+  );
+
+  static final sportsReplayEditions = Preference(
+    key: 'pref_sports_replay_editions',
+    defaultValue: '',
+  );
+
+  static final sportsReplayLibrary = Preference(
+    key: 'pref_sports_replay_library',
+    defaultValue: '',
   );
 
   static final showLiveTvButton = Preference(

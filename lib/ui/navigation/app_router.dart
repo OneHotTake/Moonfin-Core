@@ -10,6 +10,7 @@ import '../../auth/repositories/session_repository.dart';
 import '../../auth/repositories/user_repository.dart';
 import '../../data/models/aggregated_item.dart';
 import '../../data/services/connectivity_service.dart';
+import '../../data/sports/formula_one_schedule.dart';
 import '../../data/services/plugin_sync_service.dart';
 import '../../data/services/remote_search_session.dart';
 import '../../data/services/retro_artwork/retro_artwork_activity_gate.dart';
@@ -35,6 +36,9 @@ import '../screens/auth/startup_screen.dart';
 import '../screens/web_diagnostics_screen.dart';
 import '../screens/browse/all_genres_screen.dart';
 import '../screens/calendar/calendar_screen.dart';
+import '../screens/sports/sports_replays_screen.dart';
+import '../screens/sports/formula_one_screen.dart';
+import '../screens/sports/sports_fixtures_screen.dart';
 import '../screens/browse/collection_screen.dart';
 import '../screens/browse/favorites_screen.dart';
 import '../screens/notifications/kids_ask_screen.dart';
@@ -251,7 +255,9 @@ final appRouter = GoRouter(
     if (getIt<UserPreferences>().get(UserPreferences.kidsModeEnabled) &&
         (path.startsWith('/admin') ||
             path.startsWith('/seerr') ||
-            path.startsWith('/live-tv'))) {
+            path.startsWith('/live-tv') ||
+            path == Destinations.sports ||
+            path.startsWith('${Destinations.sports}/'))) {
       return Destinations.home;
     }
 
@@ -438,6 +444,39 @@ final appRouter = GoRouter(
       builder: (context, state) => const AllGenresScreen(),
     ),
     GoRoute(
+      path: Destinations.sports,
+      builder: (context, state) {
+        final league = state.uri.queryParameters['league'];
+        final gameId = state.uri.queryParameters['game'];
+        return SportsFixturesScreen(
+          key: ValueKey((league, gameId)),
+          league: league,
+          gameId: gameId,
+        );
+      },
+      routes: [
+        GoRoute(
+          path: 'formula-one',
+          redirect: (context, state) => FormulaOneSchedule.configuredFeed == null
+              ? Destinations.sports
+              : null,
+          builder: (context, state) => FormulaOneScreen(
+            feed: FormulaOneSchedule.configuredFeed!,
+          ),
+        ),
+        GoRoute(
+          path: 'fixtures',
+          redirect: (context, state) => state.uri.replace(
+            path: Destinations.sports,
+          ).toString(),
+        ),
+        GoRoute(
+          path: 'replays',
+          builder: (context, state) => const SportsReplaysScreen(),
+        ),
+      ],
+    ),
+    GoRoute(
       path: Destinations.calendar,
       builder: (context, state) => const CalendarScreen(),
       routes: [
@@ -583,6 +622,8 @@ final appRouter = GoRouter(
           contextSeasonId: contextSeasonId,
           quickLook: quickLook,
           libraryId: libraryId,
+          rememberReplayEdition:
+              state.uri.queryParameters['rememberReplayEdition'] == 'true',
           // Autoplay starts from the full item, so it waits for it.
           cardItem: autoPlay || state.extra is! AggregatedItem
               ? null
@@ -693,6 +734,9 @@ final appRouter = GoRouter(
                 : const <String, dynamic>{};
             return LiveTvGuideScreen(
               miniPlayerMode: extraMap['miniPlayerMode'] == true,
+              initialFilter: state.uri.queryParameters['filter'] == 'sports'
+                  ? GuideFilter.sports
+                  : GuideFilter.all,
               currentChannel: extraMap['currentChannel'] as GuideChannel?,
             );
           },

@@ -12,6 +12,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:get_it/get_it.dart';
 import 'package:go_router/go_router.dart';
+import 'package:http/http.dart' as http;
 import 'package:moonfin/util/language_matching.dart';
 import 'package:moonfin_design/moonfin_design.dart';
 import 'package:media_kit/media_kit.dart';
@@ -21,6 +22,7 @@ import 'package:playback_core/playback_core.dart';
 import 'package:server_core/server_core.dart' hide ImageType;
 import 'package:window_manager/window_manager.dart';
 
+import '../../../auth/repositories/session_repository.dart';
 import '../../../data/models/aggregated_item.dart';
 import '../../../data/models/aggregated_library.dart';
 import '../../../data/models/home_row.dart';
@@ -39,6 +41,8 @@ import '../../../data/services/user_data_sync.dart';
 import '../../../data/services/youtube_stream_resolver.dart';
 import '../../../data/services/connectivity_service.dart';
 import '../../../data/services/log_service.dart';
+import '../../../data/sports/sports_follows_store.dart';
+import '../../../data/sports/sports_schedule.dart';
 import '../../../data/utils/media_type_badges.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../playback/appletv_preview_player.dart';
@@ -239,6 +243,14 @@ class _HomeShellState extends State<_HomeShell>
   bool _lastSonarrCalendarHideDownloaded = true;
   DateFormatSetting? _lastDateFormat;
   bool _lastKidsMode = false;
+  final _fixturesHttp = http.Client();
+  late final _fixturesSchedule = SportsSchedule(_fixturesHttp);
+  Timer? _fixturesRefreshTimer;
+  ({String teams, String leagues, bool scores, String? server, String? user})?
+      _fixturesScope;
+  int _fixturesLoad = 0;
+  int? _followsGeneration;
+  SportsFollowsStore? _followsStore;
 
   static const _selectionDelay = Duration(milliseconds: 150);
   static const _backdropDelay = Duration(milliseconds: 200);
@@ -300,6 +312,13 @@ class _HomeShellState extends State<_HomeShell>
     _partyRooms?.addListener(_onPartyRoomsChanged);
     _onPartyRoomsChanged();
     _partyRooms?.setHomeVisible(_isHomeRouteActive());
+    unawaited(_refreshFixturesRow());
+    _fixturesRefreshTimer = Timer.periodic(const Duration(minutes: 5), (_) {
+      if (mounted && _isHomeRouteActive() &&
+          WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed) {
+        unawaited(_refreshFixturesRow(force: true));
+      }
+    });
   }
 
   final WatchPartyRoomsService? _partyRooms =
@@ -337,6 +356,105 @@ class _HomeShellState extends State<_HomeShell>
     );
   }
 
+  Future<void> _refreshFixturesRow({bool force = false}) async {
+    final teams = _userPrefs.get(UserPreferences.sportsTeamFollows);
+    final leagues = _userPrefs.get(UserPreferences.sportsLeagueFollows);
+    final scores = _userPrefs.get(UserPreferences.sportsShowScores);
+    final enabled =
+        SportsSchedule.configuredFeed != null &&
+        _userPrefs.get(UserPreferences.showSportsButton) &&
+        _userPrefs.get(UserPreferences.sportsHomeRow) &&
+        !_userPrefs.get(UserPreferences.kidsModeEnabled);
+    final deps = GetIt.instance;
+    final sessions = enabled && deps.isRegistered<SessionRepository>()
+        ? deps<SessionRepository>()
+        : null;
+    final generation = sessions?.accountSelectionGeneration;
+    if (_followsGeneration != generation) {
+      _followsGeneration = generation;
+      _followsStore =
+          sessions != null &&
+              generation != null &&
+              deps.isRegistered<MediaServerClient>()
+          ? SportsFollowsStore.forSession(
+              _userPrefs,
+              sessions,
+              deps<MediaServerClient>(),
+            )
+          : null;
+      unawaited(_followsStore?.synchronize());
+    } else if (force) {
+      unawaited(_followsStore?.synchronize());
+    }
+    final scope =
+        sessions != null &&
+            generation != null &&
+            (teams.isNotEmpty || leagues.isNotEmpty) &&
+            sessions.activeServerId != null &&
+            sessions.activeUserId != null
+        ? (
+            teams: teams,
+            leagues: leagues,
+            scores: scores,
+            server: sessions.activeServerId,
+            user: sessions.activeUserId,
+          )
+        : null;
+    if (!force && _fixturesScope == scope) return;
+    if (_fixturesScope != scope) {
+      _fixturesScope = scope;
+      _viewModel.setSportsFixturesRow(null);
+    }
+    final load = ++_fixturesLoad;
+    if (scope == null) return;
+    try {
+      final now = DateTime.now();
+      final games = await _fixturesSchedule.followedFixtures(
+        sportsFollowIds(teams),
+        sportsFollowIds(leagues),
+        now,
+        includeResults: scores,
+      );
+      if (!mounted ||
+          load != _fixturesLoad ||
+          sessions?.activeUserId != scope.user ||
+          sessions?.activeServerId != scope.server) {
+        return;
+      }
+      final recent = games.reversed
+          .where(
+            (game) =>
+                game.state == SportsGameState.finished &&
+                game.start.isAfter(now.subtract(const Duration(hours: 36))),
+          )
+          .take(4)
+          .toList();
+      final cards = [
+        ...games.where((game) => game.state == SportsGameState.live),
+        ...games.where((game) => game.state == SportsGameState.upcoming),
+      ].take(12 - recent.length).followedBy(recent);
+      _viewModel.setSportsFixturesRow(
+        cards.isEmpty
+            ? null
+            : HomeRow(
+                id: 'followed_sports_fixtures',
+                title: currentAppLocalizations().sportsFollowedFixtures,
+                rowType: HomeRowType.sportsFixtures,
+                items: [
+                  for (final game in cards)
+                    AggregatedItem(
+                      id: 'sports:${game.league.name}:${game.id}',
+                      serverId: '',
+                      rawData: {'Name': game.matchup, 'Fixture': game},
+                    ),
+                ],
+              ),
+      );
+    } on Exception {
+      // Keep the last good row for this account. The next refresh retries.
+    }
+  }
+
   /// The rows on screen were built before the watched state changed, so patch
   /// them rather than refetch.
   void _onUserDataChanged() {
@@ -358,6 +476,9 @@ class _HomeShellState extends State<_HomeShell>
 
   @override
   void dispose() {
+    _fixturesRefreshTimer?.cancel();
+    _fixturesHttp.close();
+    _viewModel.setSportsFixturesRow(null);
     _partyRooms?.removeListener(_onPartyRoomsChanged);
     _partyRooms?.setHomeVisible(false);
     if (_observedRoute != null) {
@@ -448,6 +569,7 @@ class _HomeShellState extends State<_HomeShell>
 
   void _onPrefsChanged() {
     if (!mounted) return;
+    unawaited(_refreshFixturesRow());
     final currentJson = _userPrefs.get(UserPreferences.homeSectionsJson);
     final currentMultiServer = _userPrefs.get(
       UserPreferences.enableMultiServerLibraries,
@@ -591,6 +713,7 @@ class _HomeShellState extends State<_HomeShell>
 
     final onHome = _isHomeRouteActive();
     _partyRooms?.setHomeVisible(onHome);
+    if (onHome) unawaited(_refreshFixturesRow(force: true));
     if (!onHome) {
       if (_themeMusicRegistered) {
         _themeMusicService.unregisterDetailScreen(this);
@@ -3311,6 +3434,7 @@ class _ContentRowsState extends State<_ContentRows>
     if (row.isLoading) {
       if (row.rowType == HomeRowType.liveTv ||
           row.rowType == HomeRowType.watchParties ||
+        row.rowType == HomeRowType.sportsFixtures ||
           row.rowType == HomeRowType.libraryTilesSmall) {
         final squarePosterSide = _squarePosterSide(posterSize);
         childHeight = squarePosterSide + (56 * metadataScale);
@@ -3341,6 +3465,7 @@ class _ContentRowsState extends State<_ContentRows>
       childHeight = _gameRowHeight(row, posterSize, prefs);
     } else if (row.rowType == HomeRowType.liveTv ||
         row.rowType == HomeRowType.watchParties ||
+        row.rowType == HomeRowType.sportsFixtures ||
         row.rowType == HomeRowType.libraryTilesSmall) {
       final squarePosterSide = _squarePosterSide(posterSize);
       final headroom = _focusHeadroom(
@@ -3390,6 +3515,7 @@ class _ContentRowsState extends State<_ContentRows>
     final hasSubtitle = subtitle != null &&
         (row.rowType != HomeRowType.liveTv &&
             row.rowType != HomeRowType.watchParties &&
+        row.rowType != HomeRowType.sportsFixtures &&
             row.rowType != HomeRowType.libraryTilesSmall &&
             !isGameHomeRow(row));
     final headerPaddingTop = homeRowHeaderTop(isRowsV2);
@@ -4510,6 +4636,7 @@ class _ContentRowsState extends State<_ContentRows>
       );
     } else if (row.rowType == HomeRowType.liveTv ||
         row.rowType == HomeRowType.watchParties ||
+        row.rowType == HomeRowType.sportsFixtures ||
         row.rowType == HomeRowType.libraryTilesSmall) {
       final squarePosterSide = _squarePosterSide(posterSize);
       final rowHeight = squarePosterSide + (56 * metadataScale);
@@ -5390,6 +5517,14 @@ class _ContentRowsState extends State<_ContentRows>
                         rowIndex: rowIndex,
                         rows: rows,
                       );
+                    } else if (row.rowType == HomeRowType.sportsFixtures) {
+                      rowChild = _buildSportsFixturesRow(
+                        row,
+                        focusColor,
+                        posterSize: posterSize,
+                        rowIndex: rowIndex,
+                        rows: rows,
+                      );
                     } else if (isGameHomeRow(row)) {
                       rowChild = _buildGamesRow(
                         row,
@@ -5830,6 +5965,130 @@ class _ContentRowsState extends State<_ContentRows>
                 ),
               ],
             ),
+    );
+  }
+
+  Widget _buildSportsFixturesRow(
+    HomeRow row,
+    Color focusColor, {
+    required PosterSize posterSize,
+    required int rowIndex,
+    required List<HomeRow> rows,
+  }) {
+    final l10n = AppLocalizations.of(context);
+    final side = _squarePosterSide(posterSize);
+    final height = side + (56 * _desktopUiScaleFactor());
+    final fixtures = row.items
+        .map((item) => item.rawData['Fixture'] as SportsGame)
+        .toList(growable: false);
+
+    void open(SportsGame game) => context.push(
+      Uri(
+        path: Destinations.sports,
+        queryParameters: {'league': game.league.name, 'game': game.id},
+      ).toString(),
+    );
+
+    return _buildTitledRow(
+      key: _rowContainerKey(rowIndex),
+      title: l10n.sportsFollowedFixtures,
+      rowIndex: rowIndex,
+      hasItems: true,
+      height: height,
+      child: LockedFocusRow<SportsGame>(
+        key: _rowKey(rowIndex),
+        items: fixtures,
+        itemKey: (game, _) => (game.league, game.id),
+        hubKey: _hubKeyForRow(row),
+        controller: _rowHorizontalController(rowIndex),
+        height: height,
+        itemExtent: side * 1.85,
+        itemSpacing: _rowItemSpacing(side, false),
+        leadingPadding: _modernSpacing(row) ? _kHomeRowLabelInset : 0,
+        padding: const EdgeInsets.fromLTRB(_kHomeRowLabelInset, 5, 20, 5),
+        onIndexChanged: (_, _) => _onHomeRowTileFocused(null),
+        onFocusChange: (has) => _onRowFocusTracked(rowIndex, has),
+        onVerticalNavigation: (isUp) => _onRowVerticalNavigation(
+          rowIndex: rowIndex,
+          rows: rows,
+          isUp: isUp,
+        ),
+        onLeftEdge: _onRowLeftEdge,
+        onTap: (_, game) => open(game),
+        itemBuilder: (context, game, _, focused) {
+          final theme = Theme.of(context);
+          final localizations = MaterialLocalizations.of(context);
+          final kickoff = game.start.toLocal();
+          final score = game.homeScore != null && game.awayScore != null
+              ? '${game.awayScore} – ${game.homeScore}'
+              : l10n.sportsResults;
+          final status = switch (game.state) {
+            SportsGameState.live => l10n.sportsLiveNow,
+            SportsGameState.finished => score,
+            SportsGameState.postponed => l10n.sportsScheduleChanges,
+            SportsGameState.upcoming =>
+              game.timeConfirmed
+                  ? '${localizations.formatShortDate(kickoff)} · '
+                        '${localizations.formatTimeOfDay(TimeOfDay.fromDateTime(kickoff))}'
+                  : '${localizations.formatShortDate(game.start.toUtc())} · ${l10n.sportsTimeTbd}',
+          };
+          final surface = theme.colorScheme.surfaceContainerHigh;
+          Color tint(int? value) => value == null
+              ? surface
+              : Color.alphaBlend(Color(value).withValues(alpha: 0.30), surface);
+          return Align(
+            alignment: Alignment.topCenter,
+            child: Material(
+              color: surface,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12),
+              ),
+              clipBehavior: Clip.antiAlias,
+              child: Ink(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    colors: [tint(game.awayColor), tint(game.homeColor)],
+                  ),
+                  border: focused
+                      ? Border.all(color: focusColor, width: 2)
+                      : null,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: InkWell(
+                  canRequestFocus: false,
+                  onTap: () => open(game),
+                  child: SizedBox(
+                    height: side,
+                    width: side * 1.85,
+                    child: Padding(
+                      padding: const EdgeInsets.all(14),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Text(
+                            game.league.label,
+                            style: theme.textTheme.labelLarge,
+                          ),
+                          const SizedBox(height: 6),
+                          Text(
+                            game.matchup,
+                            textAlign: TextAlign.center,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: theme.textTheme.titleSmall,
+                          ),
+                          const SizedBox(height: 6),
+                          Text(status, style: theme.textTheme.labelMedium),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          );
+        },
+      ),
     );
   }
 
@@ -7522,6 +7781,7 @@ class _ContentRowsState extends State<_ContentRows>
         row.items.isNotEmpty &&
         row.rowType != HomeRowType.liveTv &&
         row.rowType != HomeRowType.watchParties &&
+        row.rowType != HomeRowType.sportsFixtures &&
         row.rowType != HomeRowType.libraryTilesSmall &&
         !isGameHomeRow(row);
 

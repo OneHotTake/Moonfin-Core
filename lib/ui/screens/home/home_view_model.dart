@@ -86,12 +86,21 @@ class HomeViewModel extends ChangeNotifier {
         ? _rows
         : _rows.where((row) => !_isEmptySectionPlaceholder(row)).toList();
     final party = _watchPartyRow;
-    return party == null ? base : [party, ...base];
+    final fixtures = _sportsFixturesRow;
+    if (party == null && fixtures == null) return base;
+    return [?party, ?fixtures, ...base];
   }
 
   /// The Watch Parties row, first while rooms exist. It isn't one of the
   /// layout's sections, so it never reaches the row cache.
   HomeRow? _watchPartyRow;
+  HomeRow? _sportsFixturesRow;
+
+  void setSportsFixturesRow(HomeRow? row) {
+    if (identical(row, _sportsFixturesRow)) return;
+    _sportsFixturesRow = row;
+    notifyListeners();
+  }
 
   void setWatchPartyRow(HomeRow? row) {
     if (identical(row, _watchPartyRow)) return;

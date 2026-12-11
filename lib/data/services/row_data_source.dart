@@ -2060,6 +2060,7 @@ class RowDataSource {
       case HomeRowType.mediaBar:
       case HomeRowType.pluginDynamic:
       case HomeRowType.watchParties:
+      case HomeRowType.sportsFixtures:
         return (row.items, row.totalCount);
     }
 

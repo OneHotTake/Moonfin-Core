@@ -230,6 +230,11 @@ class _NavigationCategoryScreenState extends State<_NavigationCategoryScreen> {
                       icon: Icons.favorite,
                       onChanged: _pushPersonalizationSync,
                     ),
+                  SwitchPreferenceTile(
+                    preference: UserPreferences.showSportsButton,
+                    title: l10n.sports,
+                    icon: Icons.sports_rounded,
+                  ),
                   if (SetupPreviewData.hasLiveTv &&
                       !onBar.contains(BottomNavTab.liveTv))
                     SwitchPreferenceTile(

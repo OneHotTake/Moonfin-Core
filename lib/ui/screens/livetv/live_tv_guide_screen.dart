@@ -125,9 +125,12 @@ class LiveTvGuideScreen extends StatefulWidget {
   /// which handles this itself.
   final LiveTvGuideBackController? backController;
 
+  final GuideFilter initialFilter;
+
   const LiveTvGuideScreen({
     super.key,
     this.miniPlayerMode = false,
+    this.initialFilter = GuideFilter.all,
     this.currentChannel,
     this.appleTvTextureId,
     this.embedded = false,
@@ -254,6 +257,7 @@ class _LiveTvGuideScreenState extends State<LiveTvGuideScreen>
     _vm = LiveTvGuideViewModel(
       GetIt.instance<MediaServerClient>(),
       initialSortBy: _prefs.get(UserPreferences.liveTvChannelSortBy),
+      initialFilter: widget.initialFilter,
     );
     _vm.addListener(_onChanged);
     userDataSync.addListener(_vm.syncChannelUserData);

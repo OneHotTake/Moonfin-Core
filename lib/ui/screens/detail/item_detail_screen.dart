@@ -22,6 +22,7 @@ import 'package:playback_core/playback_core.dart';
 import 'package:server_core/server_core.dart';
 
 import '../../../data/models/aggregated_item.dart';
+import '../../../data/sports/replay_editions.dart';
 import '../../../data/repositories/item_mutation_repository.dart';
 import '../../../data/repositories/mdblist_repository.dart';
 import '../../../data/repositories/multi_server_repository.dart';
@@ -342,6 +343,7 @@ class ItemDetailScreen extends StatefulWidget {
   final String itemId;
   final String? serverId;
   final bool autoPlay;
+  final bool rememberReplayEdition;
   final String? libraryId;
 
   /// Only used to resolve an IMDb-keyed Seerr id by searching for it.
@@ -366,6 +368,7 @@ class ItemDetailScreen extends StatefulWidget {
     this.autoPlay = false,
     this.seerrTitle,
     this.contextSeasonId,
+    this.rememberReplayEdition = false,
     this.quickLook = false,
     this.libraryId,
     this.cardItem,
@@ -422,6 +425,7 @@ class _ItemDetailScreenState extends State<ItemDetailScreen>
       itemId: widget.itemId,
       serverId: widget.serverId,
       contextSeasonId: widget.contextSeasonId,
+      replayEditionLabels: widget.rememberReplayEdition,
       client: client,
       mutations: ItemMutationRepository(client),
       mdbListRepository: GetIt.instance<MdbListRepository>(),
@@ -629,11 +633,16 @@ class _ItemDetailScreenState extends State<ItemDetailScreen>
       }
       if (!_viewModel.isCardCopy && _lastDetailItemId != item.id) {
         _lastDetailItemId = item.id;
-        if (item.mediaSources.isNotEmpty) {
-          _selectedMediaSourceId = item.mediaSources.first['Id']?.toString();
-        } else {
-          _selectedMediaSourceId = null;
+        final remembered = widget.rememberReplayEdition
+            ? ReplayEditions.decode(
+                _prefs.get(UserPreferences.sportsReplayEditions),
+              ).preferredSource(item)
+            : null;
+        if (widget.rememberReplayEdition) {
+          _viewModel.pickedMediaSourceId = remembered;
         }
+        _selectedMediaSourceId =
+            remembered ?? item.mediaSources.firstOrNull?['Id']?.toString();
       }
       // The card's copy hasn't been through the parental gate yet.
       if (!_themeMusicStarted && !widget.quickLook && !_viewModel.isCardCopy) {
@@ -681,6 +690,15 @@ class _ItemDetailScreenState extends State<ItemDetailScreen>
     backdropUrl: _backdropUrl,
     selectedMediaSourceId: _selectedMediaSourceId,
     onSelectedMediaSourceChanged: (id) {
+      final item = _viewModel.item;
+      if (widget.rememberReplayEdition && item != null && id != null) {
+        final editions = ReplayEditions.decode(
+          _prefs.get(UserPreferences.sportsReplayEditions),
+        )..select(item, id);
+        unawaited(
+          _prefs.set(UserPreferences.sportsReplayEditions, editions.encode()),
+        );
+      }
       setState(() => _selectedMediaSourceId = id);
       _viewModel.load(mediaSourceId: id);
     },
